@@ -1,0 +1,47 @@
+```css
+body {
+    background-color: #f5f7fa;
+    min-height: 100vh;
+}
+
+main {
+    min-height: 75vh;
+}
+
+.navbar-brand {
+    letter-spacing: 0.5px;
+}
+
+.hero {
+    padding: 70px 20px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+}
+
+.game-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12) !important;
+}
+
+.rating {
+    font-weight: 600;
+}
+
+footer {
+    margin-top: 30px;
+}
+```
+

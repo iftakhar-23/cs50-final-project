@@ -1,0 +1,53 @@
+
+{% extends "layout.html" %}
+
+{% block title %}
+    Register
+{% endblock %}
+
+{% block main %}
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-5">
+
+            <h1 class="mb-4">Create Account</h1>
+
+            <form action="/register" method="post">
+
+                <div class="mb-3">
+                    <input class="form-control"
+                           name="username"
+                           placeholder="Username"
+                           autocomplete="off"
+                           autofocus
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <input class="form-control"
+                           name="password"
+                           placeholder="Password"
+                           type="password"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <input class="form-control"
+                           name="confirmation"
+                           placeholder="Confirm Password"
+                           type="password"
+                           required>
+                </div>
+
+                <button class="btn btn-primary w-100" type="submit">
+                    Register
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+{% endblock %}

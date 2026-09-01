@@ -1,0 +1,27 @@
+# GamePicker
+
+#### Video Demo: [(https://youtu.be/McwNDbCKja0)]
+
+#### Description:
+
+GamePicker is a web application designed to help video game players decide what to play when they have too many choices. The idea behind the project is simple: a user creates a personal library of games and, whenever they cannot decide what to play, GamePicker randomly selects one game from that library. In addition to the random picker, the application provides features that allow users to create accounts and manage their personal collection of games. I chose this idea because I enjoy playing video games and often have several games available but cannot decide which one to play. I wanted to turn that small everyday problem into a simple but useful web application.
+
+The application was built using Python, Flask, SQLite, HTML, CSS, Bootstrap, and Jinja. Flask is responsible for running the web application and handling the different routes. SQLite is used as the database for storing user accounts and game information. HTML and Jinja are used to create dynamic web pages, while Bootstrap and CSS are used to make the interface cleaner and easier to use.
+
+The first major feature of GamePicker is user registration and authentication. A new user can create an account by providing a username and password. Passwords are not stored directly in the database as plain text. Instead, the application uses password hashing so that the stored information is safer. Once a user registers, they can log in and access their personal game library. Flask sessions are used to keep track of the currently logged-in user. Users can also log out when they are finished using the application.
+
+A major part of the project is the personal game library. After logging in, a user can add games to their library. Each game contains information such as its title, genre, and personal rating. The application stores this information in the SQLite database and associates every game with the user who added it. This is important because different users should have different libraries. A user should not be able to see, edit, or delete games belonging to another account. The application therefore uses the logged-in user's ID when retrieving, updating, and deleting games.
+
+GamePicker also includes search functionality. When a user's library becomes larger, finding a particular game manually can become inconvenient. The search feature allows the user to enter part or all of a game's title and quickly find matching games. The search is performed using a SQL query with the user's ID, so the results remain limited to that user's own library.
+
+Another feature is the ability to edit games. If a user makes a mistake when adding a game or changes their opinion about its rating, they can open the edit page and modify the game's title, genre, or rating. The updated information is then stored in the database. Users can also delete games from their library. Together, adding, viewing, editing, and deleting games demonstrate the basic CRUD operations of a database-driven web application.
+
+The main feature of the project is the random game picker. When the user selects "Pick a Game," the application retrieves the games belonging to that user and uses Python's random selection functionality to choose one of them. The selected game is then displayed on a dedicated page. The user can press "Pick Again" to randomly select another game. This feature is intentionally simple because the purpose of GamePicker is not to recommend games based on complicated algorithms, but to remove the difficulty of choosing between games that the user already owns.
+
+The homepage also works as a simple dashboard. When a user is logged in, it displays the number of games currently in their library and provides quick access to the random picker and game library. When a visitor is not logged in, the homepage provides options to register or log in. This creates a different experience depending on whether the visitor has an active session.
+
+The project contains several important files. `app.py` contains the main Flask application, including routes, database operations, authentication, and the random selection logic. The `templates` directory contains the HTML pages used by the application, including the homepage, login, registration, add game, library, edit, and random picker pages. `layout.html` provides the common structure and navigation used by the other pages. The `static` directory contains the CSS used to customize the appearance of the application. The SQLite database stores the users and games used by the application.
+
+While developing GamePicker, I learned how different parts of a web application work together. I practiced using Flask routes, handling GET and POST requests, working with HTML forms, using sessions for authentication, communicating with a SQLite database, writing SQL queries, rendering templates with Jinja, and validating user input. I also learned the importance of debugging. Several problems during development were caused by Python indentation and incorrect placement of Flask routes, which helped me understand that Python code structure must be precise.
+
+Overall, GamePicker is a small but complete web application built around a practical idea. It combines authentication, database storage, CRUD functionality, searching, and a random selection feature into one application. The project demonstrates the concepts I learned during CS50 while also creating something that I can actually use whenever I cannot decide which game to play.

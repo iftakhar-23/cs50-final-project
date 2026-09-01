@@ -1,0 +1,44 @@
+
+{% extends "layout.html" %}
+
+{% block title %}
+    Pick a Game
+{% endblock %}
+
+{% block main %}
+
+    <div class="hero">
+
+        <h1>🎲 Your Game Is...</h1>
+
+        <div class="card shadow mx-auto mt-4" style="max-width: 500px;">
+
+            <div class="card-body p-5">
+
+                <h2 class="card-title">
+                    {{ game.title }}
+                </h2>
+
+                <p class="text-muted">
+                    {{ game.genre }}
+                </p>
+
+                <h4 class="rating">
+                    ⭐ {{ game.rating }}/10
+                </h4>
+
+                <a href="/pick" class="btn btn-primary mt-3">
+                    🎲 Pick Again
+                </a>
+
+                <a href="/library" class="btn btn-outline-secondary mt-3">
+                    My Games
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+{% endblock %}

@@ -1,0 +1,51 @@
+
+{% extends "layout.html" %}
+
+{% block title %}
+    Home
+{% endblock %}
+
+{% block main %}
+
+<div class="hero">
+
+    <h1>🎮 GamePicker</h1>
+
+    <p class="lead">
+        Can't decide what to play?
+        Let GamePicker choose for you.
+    </p>
+
+    {% if session.get("user_id") %}
+
+        <div class="card shadow-sm mx-auto mb-4" style="max-width: 400px;">
+            <div class="card-body">
+                <h3>{{ count }}</h3>
+                <p class="text-muted mb-0">Games in your library</p>
+            </div>
+        </div>
+
+        <a href="/pick" class="btn btn-primary btn-lg me-2">
+            🎲 Pick a Game
+        </a>
+
+        <a href="/library" class="btn btn-outline-dark btn-lg">
+            🎮 My Games
+        </a>
+
+    {% else %}
+
+        <a href="/register" class="btn btn-primary btn-lg">
+            Get Started
+        </a>
+
+        <a href="/login" class="btn btn-outline-dark btn-lg">
+            Login
+        </a>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
+
