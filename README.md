@@ -1,6 +1,5 @@
 # GamePicker
 
-#### Video Demo: [(https://youtu.be/McwNDbCKja0)]
 
 #### Description:
 
